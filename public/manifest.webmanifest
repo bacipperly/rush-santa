@@ -1,0 +1,12 @@
+{
+  "name": "Rush Santa",
+  "short_name": "Rush Santa",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#070d2e",
+  "theme_color": "#070d2e",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
