@@ -41,6 +41,17 @@ export const CONFIG = {
   homeCloudSpacing: 1700,
   runwayLength: 1700,
   landingMaxAltitude: 380, // "fly low": must be this close to the ground to auto-land
+  // Fake physics when speeding up / slowing down (Team.ts)
+  leanPerAccel: 0.003, // lean per px/sec^2 of acceleration
+  leanStiffness: 90, // spring pull back upright
+  leanDamping: 9, // lower = more wobble
+  surgePx: 80, // how far the team pushes forward on screen at full Zoom
+
+  // Tap the sleigh or a reindeer to drop (FLY-02)
+  tapMaxMs: 300, // longer than this is a steer, not a tap
+  tapMaxMovePx: 30,
+  tapTeamPadding: 20, // extra hit area around the sleigh/reindeer
+
   roosterAtSeconds: 60,
   introSeconds: 1.6,
 };

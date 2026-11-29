@@ -59,6 +59,7 @@ export class FlightScene extends Phaser.Scene {
   private steerLastY = 0;
   private steerDelta = 0;
   private zoomId = -1;
+  private taps = new Map<number, { x: number; y: number; at: number }>();
   private cursors?: Phaser.Types.Input.Keyboard.CursorKeys;
   private spaceKey?: Phaser.Input.Keyboard.Key;
 
@@ -263,7 +264,11 @@ export class FlightScene extends Phaser.Scene {
 
   private setupInput(): void {
     // Multi-touch: 3 touch pointers are set in the game config (input.activePointers).
+    this.taps.clear();
     this.input.on('pointerdown', (p: Phaser.Input.Pointer) => {
+      // A quick tap on the sleigh or a reindeer = Drop (checked on release, so dragging
+      // from the sleigh still steers instead of throwing presents).
+      if (this.team.containsPoint(p.x, p.y)) this.taps.set(p.id, { x: p.x, y: p.y, at: this.time.now });
       if (p.x < W * (2 / 3) && this.steerId === -1) {
         this.steerId = p.id;
         this.steerLastY = p.y;
@@ -276,6 +281,13 @@ export class FlightScene extends Phaser.Scene {
       }
     });
     const release = (p: Phaser.Input.Pointer) => {
+      const tap = this.taps.get(p.id);
+      if (tap) {
+        this.taps.delete(p.id);
+        const quick = this.time.now - tap.at <= CONFIG.tapMaxMs;
+        const still = Phaser.Math.Distance.Between(tap.x, tap.y, p.x, p.y) <= CONFIG.tapMaxMovePx;
+        if (quick && still) this.tryDrop();
+      }
       if (p.id === this.steerId) this.steerId = -1;
       if (p.id === this.zoomId) {
         this.zoomId = -1;
@@ -309,7 +321,7 @@ export class FlightScene extends Phaser.Scene {
     this.updateHouses();
     this.updatePresents(dt);
     if (this.phase === 'home' || this.phase === 'landing') this.updateHome();
-    this.team.update(dt);
+    this.team.update(dt, this.speed);
     this.updateSky();
     this.updateHud();
 

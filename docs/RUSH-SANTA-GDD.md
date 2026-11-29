@@ -442,6 +442,9 @@ export const CONFIG = {
 | Nov 28 | FLY-03 | Each round's town is random but seeded by round number, so "Try again" replays the same houses. | 8.2 says replay the same round. |
 | Nov 28 | WIN-01 | The trophy shelf is shown on the score screen for now (the workshop doesn't exist until Phase 2). | Kids can still see their trophies pile up. |
 | Nov 28 | NP-01 | Phase 1 starts with a short lift-off from the snow and a finger-drag demo (first round only) instead of the North Pole. | North Pole is Phase 2. |
+| Nov 28 | FLY-02 | Brett asked for a second way to drop: a quick tap on the sleigh or any reindeer also drops a present. It's a tap (finger up within 300 ms, moved under 30 px), so a drag that starts on the sleigh still steers instead. The 🎁 button stays. | Kids naturally tap the sleigh; dragging must keep working. |
+| Nov 28 | ART-01 | Santa in the sleigh redrawn (Graphics, local coordinates): hat on his head with the pom on the tip, face, beard, mustache, belt, an arm holding the reins that swings when he throws, and a sack with presents peeking out. | The first placeholder's hat floated off his head. |
+| Nov 28 | FLY-02 | Fake physics on Zoom: the team surges forward on screen (`surgePx`), Santa and the sack lean back on a spring, Santa's hat flaps, the sleigh's nose lifts, the reindeer stretch out and gallop faster, and wind streaks rush past. Letting go tips Santa forward, then he wobbles upright. Tuning is in `config.ts` (`lean*`, `surgePx`). | Brett asked for the illusion of acceleration. |
 | Nov 28 | 13 | Dev server runs on port 5180 (5173 was in use by another project). | Avoid clashing with other local projects. |
 
 ## 15. Suggested `CLAUDE.md` for the repo
